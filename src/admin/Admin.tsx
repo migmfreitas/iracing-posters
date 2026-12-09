@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import bundledCatalog from '../data/catalog.json'
 import bundledSeries from '../data/series.json'
-import type { Catalog } from '../data/catalog'
+import { allCars, type Catalog } from '../data/catalog'
+import { BrandsAdmin, type BrandEntry } from './BrandsAdmin'
 import { newId, normalizeEvent } from '../normalize'
 import type { RaceEvent } from '../types'
 import { SeriesEditor } from '../editor/SeriesEditor'
@@ -54,7 +55,18 @@ const slug = (s: string) =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '') || 'series'
 
-type Tab = 'classes' | 'tracks' | 'series'
+type Tab = 'classes' | 'brands' | 'tracks' | 'series'
+
+const toBrandEntries = (map: Catalog['brands']): BrandEntry[] =>
+  Object.entries(map).map(([name, b]) => ({ key: newId('brand'), name, svg: b.svg ?? '' }))
+
+const toBrandMap = (entries: BrandEntry[]): Catalog['brands'] =>
+  Object.fromEntries(
+    entries
+      .filter((b) => b.name.trim())
+      .sort((a, b) => a.name.trim().localeCompare(b.name.trim()))
+      .map((b) => [b.name.trim(), b.svg ? { svg: b.svg } : {}]),
+  )
 
 function EntryList({
   entries,
@@ -224,6 +236,8 @@ export default function Admin() {
   const [tab, setTab] = useState<Tab>('classes')
   const [classes, setClasses] = useState(() => toEntries(bundledCatalog.carClasses))
   const [tracks, setTracks] = useState(() => toEntries(bundledCatalog.tracks))
+  const [brands, setBrands] = useState(() => toBrandEntries((bundledCatalog as Catalog).brands))
+  const [carBrands, setCarBrands] = useState<Record<string, string>>((bundledCatalog as Catalog).carBrands)
   const [presets, setPresets] = useState<string[]>(bundledCatalog.raceTimePresets)
   const [series, setSeries] = useState<RaceEvent[]>(() => (bundledSeries as unknown[]).map(normalizeEvent))
   const [shas, setShas] = useState<{ catalog?: string; series?: string }>({})
@@ -252,6 +266,8 @@ export default function Admin() {
       const [cat, ser] = await Promise.all([readJson<Catalog>(t, FILES.catalog), readJson<unknown[]>(t, FILES.series)])
       setClasses(toEntries(cat.data.carClasses))
       setTracks(toEntries(cat.data.tracks))
+      setBrands(toBrandEntries(cat.data.brands ?? {}))
+      setCarBrands(cat.data.carBrands ?? {})
       setPresets(cat.data.raceTimePresets)
       setSeries(ser.data.map(normalizeEvent))
       setShas({ catalog: cat.sha, series: ser.sha })
@@ -316,8 +332,14 @@ export default function Admin() {
     try {
       const next = { ...shas }
       if (dirty.catalog) {
-        const data: Catalog = { carClasses: toMap(classes), tracks: toMap(tracks), raceTimePresets: presets }
-        next.catalog = await writeJson(token, FILES.catalog, data, shas.catalog, 'Update car classes and tracks from the admin page')
+        const data: Catalog = {
+          carClasses: toMap(classes),
+          tracks: toMap(tracks),
+          raceTimePresets: presets,
+          carBrands: Object.fromEntries(Object.entries(carBrands).sort(([a], [b]) => a.localeCompare(b))),
+          brands: toBrandMap(brands),
+        }
+        next.catalog = await writeJson(token, FILES.catalog, data, shas.catalog, 'Update car classes, brands and tracks from the admin page')
       }
       if (dirty.series) {
         next.series = await writeJson(token, FILES.series, series, shas.series, 'Update series templates from the admin page')
@@ -472,6 +494,7 @@ export default function Admin() {
         {(
           [
             ['classes', `Car classes (${classes.length})`],
+            ['brands', `Brands (${brands.length})`],
             ['tracks', `Tracks (${tracks.length})`],
             ['series', `Series templates (${series.length})`],
           ] as [Tab, string][]
@@ -489,6 +512,15 @@ export default function Admin() {
           nameLabel="Class name"
           listLabel="Cars"
           addLabel="+ Add car class"
+        />
+      )}
+      {tab === 'brands' && (
+        <BrandsAdmin
+          brands={brands}
+          carBrands={carBrands}
+          cars={allCars(toMap(classes))}
+          onBrands={markCatalog(setBrands)}
+          onCarBrands={markCatalog(setCarBrands)}
         />
       )}
       {tab === 'tracks' && (

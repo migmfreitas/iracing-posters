@@ -9,6 +9,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { classGrouper } from './classes.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const [input, seasonArg] = process.argv.slice(2)
@@ -209,51 +210,16 @@ for (let s = 0; s < starts.length; s++) {
 }
 
 // --------------------------------------------------------------- classes
-// Group each series' cars by the catalogue's car classes; cars the catalogue
-// doesn't know form one class named after the series.
+// Group each series' cars by the catalogue's car classes (see classes.mjs).
 const catalogPath = join(root, 'src/data/catalog.json')
 const catalog = JSON.parse(readFileSync(catalogPath, 'utf8'))
-const norm = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, '')
-const classOf = new Map()
-for (const [cls, cars] of Object.entries(catalog.carClasses)) for (const c of cars) classOf.set(norm(c), cls)
-
-// Extra class rules for cars the catalogue doesn't list yet.
-const rules = [
-  [/\bGTP\b|Hybrid V8|963|499P|ARX-06|Valkyrie|LMH/, 'GTP'],
-  [/^(BMW M2 Racing|Renault Clio)/, 'Production'],
-  [/\bGTO\b/, 'GTO'],
-  [/Dallara P217|LMP2/, 'LMP2'],
-  [/JS P320|LMP3/, 'LMP3'],
-  [/GT3\b(?! Cup)/, 'GT3'],
-  [/GT4\b/, 'GT4'],
-  [/GTE\b|RSR|GTLM/, 'GTE'],
-  [/TCR\b/, 'TCR'],
-  [/911 GT3 Cup/, 'Porsche Cup'],
-]
-const unknown = new Map()
+const { group, unknown } = classGrouper(catalog)
 for (const s of series) {
-  const groups = new Map()
-  for (const car of s.cars) {
-    let cls = classOf.get(norm(car))
-    if (!cls) for (const [re, name] of rules) if (re.test(car)) { cls = name; break }
-    if (!cls) unknown.set(car, (unknown.get(car) ?? 0) + 1)
-    const key = cls ?? ''
-    if (!groups.has(key)) groups.set(key, [])
-    groups.get(key).push(car)
-  }
-  // Cars without a known class: "Car"/"Cars" when they're the whole field,
-  // "Other" next to named classes.
-  s.classes = [...groups.entries()].map(([name, cars]) => ({
-    name: name || (groups.size > 1 ? 'Other' : cars.length > 1 ? 'Cars' : 'Car'),
-    cars,
-  }))
-  for (const c of s.classes)
-    if (catalog.carClasses[c.name] || rules.some(([, n]) => n === c.name)) {
-      const list = (catalog.carClasses[c.name] ??= [])
-      for (const car of c.cars) if (!list.some((x) => norm(x) === norm(car))) list.push(car)
-    }
+  s.classes = group(s.cars)
   delete s.cars
 }
+if (unknown.size)
+  console.log('Cars with no class in the catalogue (add them on the admin page, then run regroup-classes.mjs):', [...unknown])
 
 writeFileSync(join(root, 'src/data/series.json'), JSON.stringify(series, null, 2) + '\n')
 

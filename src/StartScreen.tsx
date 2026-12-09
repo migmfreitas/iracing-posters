@@ -239,9 +239,7 @@ export function StartScreen({ hasSaved, onContinue, onStart }: Props) {
                     <span className="template-meta">
                       {[
                         query && t.category,
-                        t.classes
-                          .map((c) => (c.name === 'Car' ? c.cars[0] : c.name === 'Cars' ? `${c.cars.length} cars` : c.name))
-                          .join(', '),
+                        t.classes.map((c) => c.name).join(', '),
                         t.length && (t.length.unit === 'laps' ? `${t.length.value} laps` : `${t.length.value} min`),
                         `${t.races.filter((r) => !r.skip).length} races`,
                       ]

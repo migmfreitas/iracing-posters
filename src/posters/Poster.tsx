@@ -3,6 +3,8 @@ import type { FieldToggles, License, PageFormat, RaceEvent } from '../types'
 import { pageFormats } from './formats'
 import { formatLength, raceLabel, weekLabels } from '../normalize'
 import { TimeOfDayIcon } from './icons'
+import { BrandLogo } from './brands'
+import { classBrands } from './brandData'
 import './poster.css'
 
 const licenseLabel: Record<License, string> = {
@@ -61,19 +63,30 @@ function SeriesCard({ event, fields, style }: { event: RaceEvent; fields: FieldT
         </div>
       </div>
       {fields.cars && event.classes.length > 0 && (
-        <div className="cars">
-          {event.classes.map((cls, i) => (
-            <div className="row" key={i}>
-              <span className="label">{cls.name}</span>
-              <span className="value">
-                {cls.cars.map((car) => (
-                  <span className="car" key={car}>
-                    {car}
-                  </span>
-                ))}
-              </span>
-            </div>
-          ))}
+        <div className="cars row">
+          <span className="label">Classes</span>
+          <div className="classes">
+            {event.classes.map((cls, i) => {
+              const { logos, unbranded } = classBrands(cls)
+              return (
+                <div className="class" key={i}>
+                  <span className="class-name">{cls.name}</span>
+                  {logos.length + unbranded.length > 0 && (
+                    <span className="logos">
+                      {logos.map((l, j) => (
+                        <BrandLogo key={j} name={l.brand} svg={l.svg} />
+                      ))}
+                      {unbranded.map((car) => (
+                        <span className="car-word" key={car}>
+                          {car}
+                        </span>
+                      ))}
+                    </span>
+                  )}
+                </div>
+              )
+            })}
+          </div>
         </div>
       )}
     </section>

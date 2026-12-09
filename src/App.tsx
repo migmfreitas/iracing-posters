@@ -37,7 +37,7 @@ const fieldLabels: Record<keyof FieldToggles, string> = {
   setup: 'Setup',
   raceTimes: 'Race times',
   length: 'Race length',
-  cars: 'Cars and classes',
+  cars: 'Classes',
   timeOfDay: 'Time of day',
 }
 

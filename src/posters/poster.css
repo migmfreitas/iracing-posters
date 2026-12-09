@@ -112,13 +112,59 @@
 .poster .license-pro { color: #d0d0d8; }
 
 .poster .cars {
-  display: flex;
   flex: 1;
-  flex-direction: column;
-  gap: 16px;
   padding: 16px;
   border-radius: 16px;
   background: var(--panel-bg);
+}
+
+.poster .classes {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+
+.poster .class {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 24px;
+}
+
+.poster .class-name {
+  white-space: nowrap;
+}
+
+.poster .logos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.poster .brand-logo {
+  display: block;
+}
+
+.poster .brand-word,
+.poster .car-word {
+  font-size: 11px;
+  line-height: 22px;
+  white-space: nowrap;
+}
+
+.poster .brand-word {
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.poster .car-word {
+  padding: 0 6px;
+  border-radius: 4px;
+  background: rgb(255 255 255 / 0.08);
 }
 
 .poster .weeks {

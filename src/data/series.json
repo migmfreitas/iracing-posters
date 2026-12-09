@@ -94,7 +94,7 @@
     ],
     "classes": [
       {
-        "name": "Car",
+        "name": "Mini Stock",
         "cars": [
           "Mini Stock"
         ]
@@ -197,7 +197,7 @@
     ],
     "classes": [
       {
-        "name": "Car",
+        "name": "Legends",
         "cars": [
           "Legends Ford '34 Coupe"
         ]
@@ -299,7 +299,7 @@
     ],
     "classes": [
       {
-        "name": "Cars",
+        "name": "Street Stock",
         "cars": [
           "Street Stock - Panther C1",
           "Street Stock - Casino M2",
@@ -404,7 +404,7 @@
     ],
     "classes": [
       {
-        "name": "Cars",
+        "name": "ARCA",
         "cars": [
           "ARCA Chevrolet SS",
           "ARCA Ford Mustang",
@@ -507,7 +507,7 @@
     ],
     "classes": [
       {
-        "name": "Car",
+        "name": "Late Model Stock",
         "cars": [
           "Late Model Stock"
         ]
@@ -705,7 +705,7 @@
     ],
     "classes": [
       {
-        "name": "Car",
+        "name": "Indy Pro 2000",
         "cars": [
           "Indy Pro 2000 PM-18"
         ]
@@ -807,7 +807,7 @@
     ],
     "classes": [
       {
-        "name": "Car",
+        "name": "SK Modified",
         "cars": [
           "Modified - SK"
         ]
@@ -909,7 +909,7 @@
     ],
     "classes": [
       {
-        "name": "Car",
+        "name": "SK Modified",
         "cars": [
           "Modified - SK"
         ]
@@ -1012,7 +1012,7 @@
     ],
     "classes": [
       {
-        "name": "Car",
+        "name": "SRX",
         "cars": [
           "SRX"
         ]
@@ -1113,7 +1113,7 @@
     ],
     "classes": [
       {
-        "name": "Car",
+        "name": "Late Model Stock",
         "cars": [
           "Late Model Stock"
         ]
@@ -1217,7 +1217,7 @@
     ],
     "classes": [
       {
-        "name": "Car",
+        "name": "Indy NXT",
         "cars": [
           "Dallara IL-15"
         ]
@@ -1321,7 +1321,7 @@
     ],
     "classes": [
       {
-        "name": "Car",
+        "name": "Legends",
         "cars": [
           "Legends Ford '34 Coupe"
         ]
@@ -1423,7 +1423,7 @@
     ],
     "classes": [
       {
-        "name": "Cars",
+        "name": "Trucks",
         "cars": [
           "NASCAR Truck Chevrolet Silverado",
           "NASCAR Truck Ford F150",
@@ -1531,7 +1531,7 @@
     ],
     "classes": [
       {
-        "name": "Cars",
+        "name": "Gen 4 Cup",
         "cars": [
           "Gen 4 Chevrolet Monte Carlo - 2003",
           "Gen 4 Ford Taurus - 2003"
@@ -1637,7 +1637,7 @@
     ],
     "classes": [
       {
-        "name": "Car",
+        "name": "Gen 4 Grand National",
         "cars": [
           "Gen 4 Grand National"
         ]
@@ -1739,7 +1739,7 @@
     ],
     "classes": [
       {
-        "name": "Car",
+        "name": "Tour Modified",
         "cars": [
           "Modified - NASCAR Whelen Tour"
         ]
@@ -1841,7 +1841,7 @@
     ],
     "classes": [
       {
-        "name": "Car",
+        "name": "Tour Modified",
         "cars": [
           "Modified - NASCAR Whelen Tour"
         ]
@@ -1947,7 +1947,7 @@
     ],
     "classes": [
       {
-        "name": "Cars",
+        "name": "Street Stock",
         "cars": [
           "Street Stock - Panther C1",
           "Street Stock - Casino M2",
@@ -2050,7 +2050,7 @@
     ],
     "classes": [
       {
-        "name": "Car",
+        "name": "Super Late Model",
         "cars": [
           "Super Late Model"
         ]
@@ -2151,7 +2151,7 @@
     ],
     "classes": [
       {
-        "name": "Car",
+        "name": "Super Late Model",
         "cars": [
           "Super Late Model"
         ]
@@ -2267,7 +2267,7 @@
     ],
     "classes": [
       {
-        "name": "Cars",
+        "name": "NASCAR '87",
         "cars": [
           "NASCAR Legends Chevrolet Monte Carlo - 1987",
           "NASCAR Legends Ford Thunderbird - 1987",
@@ -2387,7 +2387,7 @@
     ],
     "classes": [
       {
-        "name": "Cars",
+        "name": "Gen 4 Cup",
         "cars": [
           "Gen 4 Chevrolet Monte Carlo - 2003",
           "Gen 4 Ford Taurus - 2003"
@@ -2597,7 +2597,7 @@
     ],
     "classes": [
       {
-        "name": "Cars",
+        "name": "NASCAR '87",
         "cars": [
           "NASCAR Legends Chevrolet Monte Carlo - 1987",
           "NASCAR Legends Ford Thunderbird - 1987",
@@ -2707,7 +2707,7 @@
     ],
     "classes": [
       {
-        "name": "Cars",
+        "name": "O'Reilly",
         "cars": [
           "NASCAR O'Reilly Chevrolet Camaro",
           "NASCAR O'Reilly Ford Mustang",
@@ -2813,7 +2813,7 @@
     ],
     "classes": [
       {
-        "name": "Car",
+        "name": "Silver Crown",
         "cars": [
           "Silver Crown"
         ]
@@ -2916,7 +2916,7 @@
     ],
     "classes": [
       {
-        "name": "Car",
+        "name": "Sprint Car",
         "cars": [
           "Sprint Car"
         ]
@@ -3023,7 +3023,7 @@
     ],
     "classes": [
       {
-        "name": "Cars",
+        "name": "Next Gen Cup",
         "cars": [
           "NASCAR Cup Series Next Gen Chevrolet Camaro ZL1",
           "NASCAR Cup Series Next Gen Ford Mustang",
@@ -3132,7 +3132,7 @@
     ],
     "classes": [
       {
-        "name": "Cars",
+        "name": "Next Gen Cup",
         "cars": [
           "NASCAR Cup Series Next Gen Chevrolet Camaro ZL1",
           "NASCAR Cup Series Next Gen Ford Mustang",
@@ -3241,7 +3241,7 @@
     ],
     "classes": [
       {
-        "name": "Production",
+        "name": "M2",
         "cars": [
           "BMW M2 Racing (G87)"
         ]
@@ -3348,7 +3348,7 @@
     ],
     "classes": [
       {
-        "name": "Production",
+        "name": "MX-5",
         "cars": [
           "Global Mazda MX-5 Cup"
         ]
@@ -3454,7 +3454,7 @@
     ],
     "classes": [
       {
-        "name": "Production",
+        "name": "M2",
         "cars": [
           "BMW M2 Racing (G87)"
         ]
@@ -3560,7 +3560,7 @@
     ],
     "classes": [
       {
-        "name": "Car",
+        "name": "Caterham Academy",
         "cars": [
           "Caterham Academy"
         ]
@@ -3665,7 +3665,7 @@
     ],
     "classes": [
       {
-        "name": "Production",
+        "name": "Clio",
         "cars": [
           "Renault Clio"
         ]
@@ -3877,7 +3877,7 @@
     ],
     "classes": [
       {
-        "name": "Cars",
+        "name": "Global Challenge",
         "cars": [
           "Kia Optima",
           "Cadillac CTS-V Racecar"
@@ -3985,7 +3985,7 @@
     ],
     "classes": [
       {
-        "name": "Car",
+        "name": "Legends",
         "cars": [
           "Legends Ford '34 Coupe"
         ]
@@ -4092,7 +4092,7 @@
     ],
     "classes": [
       {
-        "name": "Car",
+        "name": "Mission R",
         "cars": [
           "Porsche Mission R"
         ]
@@ -4196,7 +4196,7 @@
     ],
     "classes": [
       {
-        "name": "Car",
+        "name": "Euro NASCAR",
         "cars": [
           "EURO NASCAR V8GP"
         ]
@@ -4304,12 +4304,27 @@
     ],
     "classes": [
       {
-        "name": "Production",
+        "name": "M2",
         "cars": [
-          "Toyota GR86",
-          "Global Mazda MX-5 Cup",
-          "BMW M2 Racing (G87)",
+          "BMW M2 Racing (G87)"
+        ]
+      },
+      {
+        "name": "GR86",
+        "cars": [
+          "Toyota GR86"
+        ]
+      },
+      {
+        "name": "Clio",
+        "cars": [
           "Renault Clio"
+        ]
+      },
+      {
+        "name": "MX-5",
+        "cars": [
+          "Global Mazda MX-5 Cup"
         ]
       }
     ]
@@ -4415,11 +4430,26 @@
     ],
     "classes": [
       {
-        "name": "Production",
+        "name": "M2",
         "cars": [
-          "BMW M2 Racing (G87)",
-          "Renault Clio",
-          "Toyota GR86",
+          "BMW M2 Racing (G87)"
+        ]
+      },
+      {
+        "name": "GR86",
+        "cars": [
+          "Toyota GR86"
+        ]
+      },
+      {
+        "name": "Clio",
+        "cars": [
+          "Renault Clio"
+        ]
+      },
+      {
+        "name": "MX-5",
+        "cars": [
           "Global Mazda MX-5 Cup"
         ]
       }
@@ -4640,7 +4670,7 @@
     ],
     "classes": [
       {
-        "name": "Car",
+        "name": "Spec Racer",
         "cars": [
           "SCCA Spec Racer Ford"
         ]
@@ -4965,7 +4995,7 @@
     ],
     "classes": [
       {
-        "name": "Production",
+        "name": "GR86",
         "cars": [
           "Toyota GR86"
         ]
@@ -5072,32 +5102,62 @@
     ],
     "classes": [
       {
-        "name": "Production",
-        "cars": [
-          "Toyota GR86",
-          "Renault Clio",
-          "Global Mazda MX-5 Cup",
-          "BMW M2 Racing (G87)"
-        ]
-      },
-      {
-        "name": "Other",
-        "cars": [
-          "Caterham 420R",
-          "Formula Vee - Classic",
-          "Formula Vee - Sabre",
-          "Formula Vee - Conqueror",
-          "Skip Barber Formula 2000",
-          "Ford Mustang FR500S"
-        ]
-      },
-      {
         "name": "TCR",
         "cars": [
           "Hyundai Elantra N TCR",
           "Honda Civic Type R TCR",
           "Hyundai Veloster N TCR",
           "Audi RS3 LMS Gen2 TCR"
+        ]
+      },
+      {
+        "name": "M2",
+        "cars": [
+          "BMW M2 Racing (G87)"
+        ]
+      },
+      {
+        "name": "GR86",
+        "cars": [
+          "Toyota GR86"
+        ]
+      },
+      {
+        "name": "Clio",
+        "cars": [
+          "Renault Clio"
+        ]
+      },
+      {
+        "name": "MX-5",
+        "cars": [
+          "Global Mazda MX-5 Cup"
+        ]
+      },
+      {
+        "name": "Formula Vee",
+        "cars": [
+          "Formula Vee - Classic",
+          "Formula Vee - Sabre",
+          "Formula Vee - Conqueror"
+        ]
+      },
+      {
+        "name": "Skip Barber",
+        "cars": [
+          "Skip Barber Formula 2000"
+        ]
+      },
+      {
+        "name": "Caterham 420R",
+        "cars": [
+          "Caterham 420R"
+        ]
+      },
+      {
+        "name": "Mustang FR500S",
+        "cars": [
+          "Ford Mustang FR500S"
         ]
       }
     ]
@@ -5201,7 +5261,7 @@
     ],
     "classes": [
       {
-        "name": "Production",
+        "name": "MX-5",
         "cars": [
           "Global Mazda MX-5 Cup"
         ]
@@ -5309,7 +5369,7 @@
     ],
     "classes": [
       {
-        "name": "Car",
+        "name": "Caterham 420R",
         "cars": [
           "Caterham 420R"
         ]
@@ -5413,7 +5473,7 @@
     ],
     "classes": [
       {
-        "name": "Car",
+        "name": "296 Challenge",
         "cars": [
           "Ferrari 296 Challenge"
         ]
@@ -5787,6 +5847,12 @@
     ],
     "classes": [
       {
+        "name": "LMP3",
+        "cars": [
+          "Ligier JS P320"
+        ]
+      },
+      {
         "name": "GT4",
         "cars": [
           "Porsche 718 Cayman GT4 Clubsport MR",
@@ -5795,12 +5861,6 @@
           "Mercedes-AMG GT4",
           "BMW M4 G82 GT4 Evo",
           "Ford Mustang GT4"
-        ]
-      },
-      {
-        "name": "LMP3",
-        "cars": [
-          "Ligier JS P320"
         ]
       }
     ]
@@ -6017,7 +6077,7 @@
     ],
     "classes": [
       {
-        "name": "Car",
+        "name": "Porsche Cup",
         "cars": [
           "Porsche 911 Cup (992.2)"
         ]
@@ -6124,7 +6184,7 @@
     ],
     "classes": [
       {
-        "name": "Car",
+        "name": "Porsche Cup",
         "cars": [
           "Porsche 911 Cup (992.2)"
         ]
@@ -6338,12 +6398,22 @@
     ],
     "classes": [
       {
-        "name": "Cars",
+        "name": "Prototype",
         "cars": [
-          "Ford GT GT2",
-          "HPD ARX-01c",
+          "HPD ARX-01c"
+        ]
+      },
+      {
+        "name": "GT1",
+        "cars": [
           "Chevrolet Corvette C6.R GT1",
           "Aston Martin DBR9 GT1"
+        ]
+      },
+      {
+        "name": "GT2",
+        "cars": [
+          "Ford GT GT2"
         ]
       }
     ]
@@ -6445,7 +6515,7 @@
     ],
     "classes": [
       {
-        "name": "Car",
+        "name": "SR10",
         "cars": [
           "Radical SR10"
         ]
@@ -6771,7 +6841,7 @@
     ],
     "classes": [
       {
-        "name": "Cars",
+        "name": "Stock Car Brasil",
         "cars": [
           "Stock Car Brasil Chevrolet Cruze",
           "Stock Car Brasil Toyota Corolla"
@@ -6875,7 +6945,7 @@
     ],
     "classes": [
       {
-        "name": "Cars",
+        "name": "Supercars",
         "cars": [
           "Supercars Ford Mustang Gen 3",
           "Supercars Chevrolet Camaro Gen 3"
@@ -6979,7 +7049,7 @@
     ],
     "classes": [
       {
-        "name": "Cars",
+        "name": "Supercars",
         "cars": [
           "Supercars Ford Mustang Gen 3",
           "Supercars Chevrolet Camaro Gen 3"
@@ -7056,6 +7126,12 @@
         ]
       },
       {
+        "name": "LMP2",
+        "cars": [
+          "Dallara P217"
+        ]
+      },
+      {
         "name": "GT3",
         "cars": [
           "BMW M4 GT3 EVO",
@@ -7068,12 +7144,6 @@
           "Acura NSX GT3 EVO 22",
           "Aston Martin Vantage GT3 EVO",
           "Lamborghini Temerario GT3"
-        ]
-      },
-      {
-        "name": "LMP2",
-        "cars": [
-          "Dallara P217"
         ]
       }
     ]
@@ -8553,7 +8623,7 @@
     ],
     "classes": [
       {
-        "name": "Cars",
+        "name": "Formula Vee",
         "cars": [
           "Formula Vee - Classic",
           "Formula Vee - Sabre",
@@ -8660,7 +8730,7 @@
     ],
     "classes": [
       {
-        "name": "Car",
+        "name": "F4",
         "cars": [
           "FIA F4"
         ]
@@ -8764,7 +8834,7 @@
     ],
     "classes": [
       {
-        "name": "Car",
+        "name": "F4",
         "cars": [
           "FIA F4"
         ]
@@ -8871,7 +8941,7 @@
     ],
     "classes": [
       {
-        "name": "Car",
+        "name": "F4",
         "cars": [
           "FIA F4"
         ]
@@ -8977,7 +9047,7 @@
     ],
     "classes": [
       {
-        "name": "Car",
+        "name": "F4",
         "cars": [
           "FIA F4"
         ]
@@ -9190,7 +9260,7 @@
     ],
     "classes": [
       {
-        "name": "Car",
+        "name": "Skip Barber",
         "cars": [
           "Skip Barber Formula 2000"
         ]
@@ -9298,7 +9368,7 @@
     ],
     "classes": [
       {
-        "name": "Car",
+        "name": "USF 2000",
         "cars": [
           "USF 2000"
         ]
@@ -9405,7 +9475,7 @@
     ],
     "classes": [
       {
-        "name": "Car",
+        "name": "Formula iR",
         "cars": [
           "Dallara iR-01"
         ]
@@ -9620,7 +9690,7 @@
     ],
     "classes": [
       {
-        "name": "Super Formula",
+        "name": "Super Formula Lights",
         "cars": [
           "Super Formula Lights"
         ]
@@ -9728,7 +9798,7 @@
     ],
     "classes": [
       {
-        "name": "Super Formula",
+        "name": "Super Formula Lights",
         "cars": [
           "Super Formula Lights"
         ]
@@ -9941,7 +10011,7 @@
     ],
     "classes": [
       {
-        "name": "Car",
+        "name": "Indy NXT",
         "cars": [
           "Dallara IL-15"
         ]
@@ -10047,7 +10117,7 @@
     ],
     "classes": [
       {
-        "name": "Car",
+        "name": "Lotus 79",
         "cars": [
           "Lotus 79"
         ]
@@ -10154,7 +10224,7 @@
     ],
     "classes": [
       {
-        "name": "Car",
+        "name": "Lotus 49",
         "cars": [
           "Lotus 49"
         ]
@@ -10262,7 +10332,7 @@
     ],
     "classes": [
       {
-        "name": "Cars",
+        "name": "Super Formula",
         "cars": [
           "Super Formula SF23 - Toyota",
           "Super Formula SF23 - Honda"
@@ -10371,7 +10441,7 @@
     ],
     "classes": [
       {
-        "name": "Cars",
+        "name": "Super Formula",
         "cars": [
           "Super Formula SF23 - Toyota",
           "Super Formula SF23 - Honda"
@@ -10904,7 +10974,7 @@
     ],
     "classes": [
       {
-        "name": "Car",
+        "name": "Dirt Mini Stock",
         "cars": [
           "Dirt Mini Stock"
         ]
@@ -11008,7 +11078,7 @@
     ],
     "classes": [
       {
-        "name": "Car",
+        "name": "Dirt Street Stock",
         "cars": [
           "Dirt Street Stock"
         ]
@@ -11110,7 +11180,7 @@
     ],
     "classes": [
       {
-        "name": "Car",
+        "name": "Micro Sprint",
         "cars": [
           "Dirt Micro Sprint Car - Non-Winged"
         ]
@@ -11212,7 +11282,7 @@
     ],
     "classes": [
       {
-        "name": "Car",
+        "name": "Winged Micro Sprint",
         "cars": [
           "Dirt Micro Sprint Car - Winged"
         ]
@@ -11312,7 +11382,7 @@
     ],
     "classes": [
       {
-        "name": "Car",
+        "name": "Dirt Legends",
         "cars": [
           "Dirt Legends Ford '34 Coupe"
         ]
@@ -11411,7 +11481,7 @@
     ],
     "classes": [
       {
-        "name": "Car",
+        "name": "305 Sprint Car",
         "cars": [
           "Dirt Sprint Car - 305"
         ]
@@ -11510,7 +11580,7 @@
     ],
     "classes": [
       {
-        "name": "Car",
+        "name": "358 Modified",
         "cars": [
           "Dirt 358 Modified"
         ]
@@ -11609,7 +11679,7 @@
     ],
     "classes": [
       {
-        "name": "Car",
+        "name": "Limited Late Model",
         "cars": [
           "Dirt Late Model - Limited"
         ]
@@ -11709,7 +11779,7 @@
     ],
     "classes": [
       {
-        "name": "Car",
+        "name": "Big Block Modified",
         "cars": [
           "Dirt Big Block Modified"
         ]
@@ -11809,7 +11879,7 @@
     ],
     "classes": [
       {
-        "name": "Car",
+        "name": "Big Block Modified",
         "cars": [
           "Dirt Big Block Modified"
         ]
@@ -11908,7 +11978,7 @@
     ],
     "classes": [
       {
-        "name": "Car",
+        "name": "Midget",
         "cars": [
           "Dirt Midget"
         ]
@@ -12007,7 +12077,7 @@
     ],
     "classes": [
       {
-        "name": "Car",
+        "name": "Midget",
         "cars": [
           "Dirt Midget"
         ]
@@ -12107,7 +12177,7 @@
     ],
     "classes": [
       {
-        "name": "Car",
+        "name": "360 Sprint Car",
         "cars": [
           "Dirt Sprint Car - 360"
         ]
@@ -12207,7 +12277,7 @@
     ],
     "classes": [
       {
-        "name": "Car",
+        "name": "360 Sprint Car",
         "cars": [
           "Dirt Sprint Car - 360"
         ]
@@ -12306,7 +12376,7 @@
     ],
     "classes": [
       {
-        "name": "Car",
+        "name": "Dirt Street Stock",
         "cars": [
           "Dirt Street Stock"
         ]
@@ -12406,7 +12476,7 @@
     ],
     "classes": [
       {
-        "name": "Car",
+        "name": "Pro Late Model",
         "cars": [
           "Dirt Late Model - Pro"
         ]
@@ -12506,7 +12576,7 @@
     ],
     "classes": [
       {
-        "name": "Car",
+        "name": "Pro Late Model",
         "cars": [
           "Dirt Late Model - Pro"
         ]
@@ -12606,7 +12676,7 @@
     ],
     "classes": [
       {
-        "name": "Car",
+        "name": "UMP Modified",
         "cars": [
           "Dirt UMP Modified"
         ]
@@ -12799,7 +12869,7 @@
     ],
     "classes": [
       {
-        "name": "Car",
+        "name": "360 Non-Wing Sprint",
         "cars": [
           "Dirt Sprint Car - 360 Non-Winged"
         ]
@@ -12899,7 +12969,7 @@
     ],
     "classes": [
       {
-        "name": "Car",
+        "name": "410 Non-Wing Sprint",
         "cars": [
           "Dirt Sprint Car - 410 Non-Winged"
         ]
@@ -12999,7 +13069,7 @@
     ],
     "classes": [
       {
-        "name": "Car",
+        "name": "UMP Modified",
         "cars": [
           "Dirt UMP Modified"
         ]
@@ -13098,7 +13168,7 @@
     ],
     "classes": [
       {
-        "name": "Car",
+        "name": "Super Late Model (Dirt)",
         "cars": [
           "Dirt Late Model - Super"
         ]
@@ -13197,7 +13267,7 @@
     ],
     "classes": [
       {
-        "name": "Car",
+        "name": "Super Late Model (Dirt)",
         "cars": [
           "Dirt Late Model - Super"
         ]
@@ -13296,7 +13366,7 @@
     ],
     "classes": [
       {
-        "name": "Car",
+        "name": "410 Sprint Car",
         "cars": [
           "Dirt Sprint Car - 410"
         ]
@@ -13395,7 +13465,7 @@
     ],
     "classes": [
       {
-        "name": "Car",
+        "name": "410 Sprint Car",
         "cars": [
           "Dirt Sprint Car - 410"
         ]
@@ -13503,7 +13573,7 @@
     ],
     "classes": [
       {
-        "name": "Car",
+        "name": "Cross Car",
         "cars": [
           "FIA Cross Car"
         ]
@@ -13605,7 +13675,7 @@
     ],
     "classes": [
       {
-        "name": "Car",
+        "name": "Pro 2 Lite",
         "cars": [
           "Lucas Oil Off Road Pro 2 Lite"
         ]
@@ -13713,7 +13783,7 @@
     ],
     "classes": [
       {
-        "name": "Car",
+        "name": "Beetle Lite",
         "cars": [
           "VW Beetle - Lite"
         ]
@@ -13814,7 +13884,7 @@
     ],
     "classes": [
       {
-        "name": "Car",
+        "name": "Pro 2 Lite",
         "cars": [
           "Lucas Oil Off Road Pro 2 Lite"
         ]
@@ -13922,7 +13992,7 @@
     ],
     "classes": [
       {
-        "name": "Car",
+        "name": "Beetle Lite",
         "cars": [
           "VW Beetle - Lite"
         ]
@@ -14024,7 +14094,7 @@
     ],
     "classes": [
       {
-        "name": "Car",
+        "name": "Pro 4",
         "cars": [
           "Lucas Oil Off Road Pro 4 Truck"
         ]
@@ -14126,7 +14196,7 @@
     ],
     "classes": [
       {
-        "name": "Car",
+        "name": "Pro 2",
         "cars": [
           "Lucas Oil Off Road Pro 2 Truck"
         ]
@@ -14234,7 +14304,7 @@
     ],
     "classes": [
       {
-        "name": "Cars",
+        "name": "RX Supercar",
         "cars": [
           "Ford Fiesta RS WRC",
           "VW Beetle",
@@ -14344,7 +14414,7 @@
     ],
     "classes": [
       {
-        "name": "Cars",
+        "name": "RX Supercar",
         "cars": [
           "Ford Fiesta RS WRC",
           "VW Beetle",
@@ -14457,7 +14527,7 @@
     ],
     "classes": [
       {
-        "name": "Car",
+        "name": "IndyCar DW12",
         "cars": [
           "[Legacy] Dallara DW12"
         ]
@@ -14567,7 +14637,7 @@
     ],
     "classes": [
       {
-        "name": "Cars",
+        "name": "Next Gen Cup",
         "cars": [
           "NASCAR Cup Series Next Gen Chevrolet Camaro ZL1",
           "NASCAR Cup Series Next Gen Ford Mustang",
@@ -14684,7 +14754,7 @@
     ],
     "classes": [
       {
-        "name": "Car",
+        "name": "Trucks 2008",
         "cars": [
           "[Legacy] NASCAR Truck Chevrolet Silverado - 2008"
         ]
