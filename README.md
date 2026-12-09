@@ -15,7 +15,7 @@ Your poster is kept in the browser. **Save and share > Export poster file** save
 
 ## Admin
 
-Open `#/admin` on the site (for example https://migmfreitas.github.io/iracing-posters/#/admin) to edit the car classes, tracks and layouts, and the iRacing series templates offered on the start screen. Saving commits `src/data/catalog.json` and `src/data/series.json` to `main` with a GitHub fine-grained token (this repository only, Contents: read and write) that stays in your browser, and the site redeploys on its own.
+Open `#/admin` on the site (for example https://migmfreitas.github.io/iracing-posters/#/admin) to edit the car classes, tracks and layouts, and the iRacing series templates offered on the start screen. Use the staging admin, https://migmfreitas.github.io/iracing-posters/staging/#/admin: saving there commits `src/data/catalog.json` and `src/data/series.json` to the `staging` branch with a GitHub fine-grained token (this repository only, Contents: read and write) that stays in your browser. Check the result on the staging site, then press **Publish to live site**, which merges `staging` into `main`. The live admin can still save straight to `main` after you tick a box, for urgent fixes.
 
 Anything not in the catalogue can still be typed in the editor.
 
@@ -28,8 +28,20 @@ npm run dev
 
 `npm run build` type-checks and builds to `dist/`.
 
-## Deploy
+## Deploy and staging
 
-Every push to `main` builds the site and publishes it to GitHub Pages (`.github/workflows/deploy.yml`). In the repo, set **Settings > Pages > Source** to **GitHub Actions** once.
+One Pages site holds two copies, both rebuilt by `.github/workflows/deploy.yml` whenever `main` or `staging` changes:
 
-For a custom domain later: add the domain in **Settings > Pages**, point DNS at GitHub, and remove the `BASE_PATH` line from the workflow so the site is served from `/`.
+| Branch | URL | |
+| --- | --- | --- |
+| `main` | https://migmfreitas.github.io/iracing-posters/ | the public site |
+| `staging` | https://migmfreitas.github.io/iracing-posters/staging/ | test copy: orange banner, hidden from search engines, its own saved posters |
+
+- Data edits: staging admin, then **Publish to live site**.
+- Code changes to try first: open the pull request against `staging` instead of `main`. Once it looks right on the staging URL, publish it (admin button, or a pull request from `staging` into `main`).
+- Code changes that go straight to `main` are merged into `staging` automatically on the next deploy, so staging never falls behind.
+- The deploy creates the `staging` branch from `main` if it is missing. A broken staging build never blocks the live site; `/staging/` shows an error page instead.
+
+In the repo, set **Settings > Pages > Source** to **GitHub Actions** once.
+
+For a custom domain later: add the domain in **Settings > Pages**, point DNS at GitHub, and change the `BASE_PATH` values in the workflow to `/` and `/staging/`.

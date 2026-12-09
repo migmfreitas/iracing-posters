@@ -1,7 +1,7 @@
 .app {
   display: grid;
   grid-template-columns: var(--panel-width, 440px) auto minmax(0, 1fr);
-  height: 100vh;
+  height: calc(100vh - var(--banner-h, 0px));
 }
 
 .splitter {

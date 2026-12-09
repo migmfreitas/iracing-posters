@@ -21,3 +21,29 @@
 body {
   margin: 0;
 }
+
+:root:has(.staging-banner) {
+  --banner-h: 30px;
+}
+
+.staging-banner {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-sizing: border-box;
+  height: var(--banner-h);
+  padding: 0 16px;
+  line-height: var(--banner-h);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  background: #f5a524;
+  color: #18181c;
+  font-size: 13px;
+  text-align: center;
+}
+
+.staging-banner a {
+  color: inherit;
+  font-weight: 600;
+}

@@ -1,0 +1,16 @@
+name: Staging changed
+
+# Pushes to the staging branch (admin saves, test changes) only signal that a
+# deploy is needed. deploy.yml picks this up with workflow_run, which runs on
+# main, so the github-pages environment needs no extra branch rules.
+on:
+  push:
+    branches: [staging]
+
+permissions: {}
+
+jobs:
+  signal:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "staging is at ${{ github.sha }}; deploy.yml rebuilds the site."
