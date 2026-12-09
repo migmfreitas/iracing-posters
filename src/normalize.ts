@@ -1,4 +1,4 @@
-import type { EventKind, PageFormat, Project, Race, RaceEvent, RaceLength, TimeOfDay } from './types'
+import type { EventKind, FieldToggles, PageFormat, Project, Race, RaceEvent, RaceLength, TimeOfDay } from './types'
 import { defaultToggles } from './types'
 
 let counter = 0
@@ -17,22 +17,16 @@ export function formatLength(length: RaceLength) {
 const formats: PageFormat[] = ['fit', 'wide', 'a4-portrait', 'a4-landscape', 'square', 'story']
 
 function normalizeRace(input: unknown): Race {
-  const raw = (input ?? {}) as Record<string, unknown> & {
-    weather?: { timeOfDay?: TimeOfDay; tempC?: number; rainPct?: number }
-  }
-  // Before v2, time of day lived inside weather.
+  const raw = (input ?? {}) as Record<string, unknown> & { weather?: { timeOfDay?: TimeOfDay } }
+  // Before v2, time of day lived inside weather. Temperature and rain are no
+  // longer kept: iRacing randomizes the weather through the week.
   const timeOfDay = (raw.timeOfDay as TimeOfDay | undefined) ?? raw.weather?.timeOfDay
-  const weather =
-    raw.weather && typeof raw.weather.tempC === 'number'
-      ? { tempC: raw.weather.tempC, rainPct: raw.weather.rainPct ?? 0 }
-      : undefined
   return {
     id: typeof raw.id === 'string' ? raw.id : newId('race'),
     track: typeof raw.track === 'string' ? raw.track : '',
     config: typeof raw.config === 'string' ? raw.config : undefined,
     date: typeof raw.date === 'string' ? raw.date : undefined,
     timeOfDay,
-    weather,
     skip: raw.skip === true || raw.status === 'break' ? true : undefined,
   }
 }
@@ -56,6 +50,8 @@ export function normalizeEvent(input: unknown): RaceEvent {
     id: typeof raw.id === 'string' ? raw.id : newId('event'),
     kind: (raw.kind as RaceEvent['kind']) ?? 'season',
     name: raw.name,
+    category: typeof raw.category === 'string' ? raw.category : undefined,
+    season: typeof raw.season === 'string' ? raw.season : undefined,
     license: raw.license as RaceEvent['license'],
     setup: raw.setup as string | undefined,
     raceTimes: raw.raceTimes as string | undefined,
@@ -63,6 +59,13 @@ export function normalizeEvent(input: unknown): RaceEvent {
     classes: Array.isArray(raw.classes) ? (raw.classes as RaceEvent['classes']) : [],
     races: Array.isArray(raw.races) ? raw.races.map(normalizeRace) : [],
   }
+}
+
+function pickToggles(input: unknown): FieldToggles {
+  const raw = (input ?? {}) as Partial<Record<keyof FieldToggles, unknown>>
+  const out = { ...defaultToggles }
+  for (const key of Object.keys(out) as (keyof FieldToggles)[]) if (typeof raw[key] === 'boolean') out[key] = raw[key]
+  return out
 }
 
 // Accepts a v2 project file, or a single season (v1 save or export).
@@ -76,7 +79,7 @@ export function normalizeProject(input: unknown): Project {
   return {
     version: 2,
     series: raw.series.map(normalizeEvent),
-    fields: { ...defaultToggles, ...(raw.fields as object | undefined) },
+    fields: pickToggles(raw.fields),
     format: formats.includes(raw.format as PageFormat) ? (raw.format as PageFormat) : 'fit',
   }
 }

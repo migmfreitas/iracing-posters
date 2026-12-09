@@ -1,13 +1,12 @@
 import { useState } from 'react'
-import type { EventKind, Race, TimeOfDay, Weather } from '../types'
+import type { EventKind, Race, TimeOfDay } from '../types'
 import { tracks } from '../data/catalog'
 import { newId, raceLabel, weekLabels } from '../normalize'
 import { TimeOfDayIcon } from '../posters/icons'
-import { Combo, Field, IconButton, Segmented, Slider } from './controls'
+import { Combo, Field, IconButton, Segmented } from './controls'
 
 const trackNames = Object.keys(tracks).sort((a, b) => a.localeCompare(b))
 const timesOfDay: TimeOfDay[] = ['morning', 'day', 'evening', 'night']
-const defaultWeather: Weather = { tempC: 20, rainPct: 0 }
 
 interface Props {
   kind: EventKind
@@ -35,8 +34,6 @@ function WeekCard({
   onRemove: () => void
 }) {
   const [open, setOpen] = useState(!race.track && !race.skip)
-  const weather = race.weather ?? defaultWeather
-  const setWeather = (patch: Partial<Weather>) => onChange({ ...race, weather: { ...weather, ...patch } })
 
   return (
     <details
@@ -56,7 +53,6 @@ function WeekCard({
             </span>
             <span className="week-meta">
               {race.timeOfDay && <TimeOfDayIcon value={race.timeOfDay} />}
-              {race.weather && `${race.weather.tempC}º · ${race.weather.rainPct}%`}
             </span>
           </>
         )}
@@ -104,7 +100,7 @@ function WeekCard({
                 onChange={(e) => onChange({ ...race, date: e.target.value || undefined })}
               />
             </Field>
-            <Field label="Time of day" hint="When the race starts">
+            <Field label="Time of day" hint="In-game start time. Weather is random through the week">
               <Segmented
                 label="Time of day"
                 value={race.timeOfDay}
@@ -121,29 +117,6 @@ function WeekCard({
                 onChange={(timeOfDay) => onChange({ ...race, timeOfDay })}
               />
             </Field>
-            <fieldset className="subgroup">
-              <legend>Weather forecast</legend>
-              <Field label="Temperature">
-                <Slider
-                  label="Temperature"
-                  value={weather.tempC}
-                  min={-10}
-                  max={45}
-                  suffix="ºC"
-                  onChange={(tempC) => setWeather({ tempC })}
-                />
-              </Field>
-              <Field label="Rain chance">
-                <Slider
-                  label="Rain chance"
-                  value={weather.rainPct}
-                  min={0}
-                  max={100}
-                  suffix="%"
-                  onChange={(rainPct) => setWeather({ rainPct })}
-                />
-              </Field>
-            </fieldset>
           </>
         )}
 
@@ -201,7 +174,7 @@ export function WeeksEditor({ kind, races, onChange }: Props) {
           type="button"
           className="add"
           onClick={() =>
-            onChange([...races, { id: newId('race'), track: '', timeOfDay: 'day', weather: { ...defaultWeather } }])
+            onChange([...races, { id: newId('race'), track: '', timeOfDay: 'day' }])
           }
         >
           + Add {word}
