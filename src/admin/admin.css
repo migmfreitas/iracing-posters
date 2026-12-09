@@ -178,3 +178,61 @@
   margin: 0 0 12px;
   padding-left: 20px;
 }
+
+.admin-sub {
+  margin: 16px 0 0;
+  font-size: 18px;
+}
+
+.brand-grid {
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+}
+
+.brand-card .brand-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 64px;
+  border-radius: 12px;
+  background: #3e3e45;
+}
+
+.brand-card .brand-preview .brand-logo {
+  transform: scale(1.5);
+}
+
+.brand-card p {
+  margin: 0;
+}
+
+.file-button {
+  cursor: pointer;
+}
+
+.error-text {
+  color: #f2726f;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.car-brand-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 8px 24px;
+}
+
+.car-brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.car-brand select {
+  width: 180px;
+  flex-shrink: 0;
+}
