@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { toPng } from 'html-to-image'
 import { get, set } from 'idb-keyval'
+import { storageKey } from './env'
 import { Poster } from './posters/Poster'
 import { pageFormats } from './posters/formats'
 import { newId, normalizeProject } from './normalize'
@@ -12,10 +13,10 @@ import { defaultToggles, type FieldToggles, type PageFormat, type Project, type 
 import './App.css'
 import './editor/editor.css'
 
-const STORAGE_KEY = 'current-event'
+const STORAGE_KEY = storageKey('current-event')
 
 const emptyProject: Project = { version: 2, series: [], fields: { ...defaultToggles }, format: 'fit' }
-const PANEL_KEY = 'panel-width'
+const PANEL_KEY = storageKey('panel-width')
 const PANEL_MIN = 360
 const PANEL_DEFAULT = 440
 const STAGE_MIN = 240

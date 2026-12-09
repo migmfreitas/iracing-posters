@@ -1,7 +1,10 @@
 // Reads and commits the data files through the GitHub REST API, using a token
 // the admin pastes once. The token stays in this browser's localStorage.
 
-export const REPO = { owner: 'migmfreitas', repo: 'iracing-posters', branch: 'main' }
+import { DATA_BRANCH } from '../env'
+
+export const REPO = { owner: 'migmfreitas', repo: 'iracing-posters', branch: DATA_BRANCH }
+export const LIVE_BRANCH = 'main'
 
 export const FILES = {
   catalog: 'src/data/catalog.json',
@@ -40,9 +43,9 @@ async function api(token: string, path: string, init?: RequestInit) {
   if (!res.ok) {
     const body = await res.json().catch(() => ({}))
     const reason = res.status === 401 ? 'the token was not accepted' : (body.message ?? res.statusText)
-    throw new Error(`GitHub said ${res.status}: ${reason}`)
+    throw Object.assign(new Error(`GitHub said ${res.status}: ${reason}`), { status: res.status })
   }
-  return res.json()
+  return res.status === 204 ? null : res.json()
 }
 
 // Checks the token can write to the repo.
@@ -77,4 +80,35 @@ export async function writeJson(token: string, path: string, data: unknown, sha:
     }),
   })
   return res.content.sha as string
+}
+
+export type StagingDiff = { ahead: { sha: string; message: string; date: string }[]; behind: number }
+
+// What staging has that the live site doesn't (and the other way round).
+export async function compareStaging(token: string): Promise<StagingDiff> {
+  const res = await api(token, `/compare/${LIVE_BRANCH}...${REPO.branch}`)
+  return {
+    ahead: (res.commits as { sha: string; commit: { message: string; author: { date: string } } }[])
+      .map((c) => ({ sha: c.sha, message: c.commit.message.split('\n')[0], date: c.commit.author.date }))
+      .reverse(),
+    behind: res.behind_by,
+  }
+}
+
+// Publishes staging by merging it into main; the Pages workflow then rebuilds the live site.
+export async function publishStaging(token: string) {
+  try {
+    await api(token, '/merges', {
+      method: 'POST',
+      body: JSON.stringify({
+        base: LIVE_BRANCH,
+        head: REPO.branch,
+        commit_message: 'Publish staging to the live site',
+      }),
+    })
+  } catch (e) {
+    if ((e as { status?: number }).status === 409)
+      throw new Error('Staging and the live site both changed the same lines, so GitHub could not combine them. Resolve it in a pull request from staging into main.')
+    throw e
+  }
 }

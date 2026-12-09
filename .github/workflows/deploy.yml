@@ -1,41 +1,111 @@
 name: Deploy to GitHub Pages
 
+# One Pages site holds both copies:
+#   main    -> https://migmfreitas.github.io/iracing-posters/          (live)
+#   staging -> https://migmfreitas.github.io/iracing-posters/staging/  (test copy)
+# Every run builds the latest of both branches and deploys them together.
 on:
   push:
     branches: [main]
-  pull_request:
+  workflow_run:
+    workflows: [Staging changed]
+    types: [completed]
+    branches: [staging]
   workflow_dispatch:
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-
 concurrency:
-  group: pages-${{ github.ref }}
+  group: pages
   cancel-in-progress: true
 
 jobs:
-  build:
+  # Creates the staging branch the first time, and after each change to main
+  # brings it into staging so staging never falls behind the live site.
+  sync-staging:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+    steps:
+      - run: |
+          if ! gh api "repos/$REPO/branches/staging" --silent 2>/dev/null; then
+            sha=$(gh api "repos/$REPO/git/ref/heads/main" --jq .object.sha)
+            gh api "repos/$REPO/git/refs" -f ref=refs/heads/staging -f sha="$sha" --silent
+            echo "Created the staging branch from main."
+          elif [ "${{ github.event_name }}" = push ]; then
+            gh api "repos/$REPO/merges" -f base=staging -f head=main \
+              -f commit_message="Bring live changes into staging" --silent \
+              || echo "::warning::main could not be merged into staging (both changed the same lines). Merge it by hand with a pull request from main into staging."
+          fi
+
+  build:
+    needs: sync-staging
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: live
+      - uses: actions/checkout@v4
+        with:
+          ref: staging
+          path: staging
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
-      - run: npm run build
+          cache-dependency-path: |
+            live/package-lock.json
+            staging/package-lock.json
+
+      - name: Build the live site
+        working-directory: live
+        run: npm ci && npm run build
         env:
           BASE_PATH: /${{ github.event.repository.name }}/
+          VITE_DEPLOY_ENV: production
+
+      # A broken staging build must not hold up the live site, so it may fail.
+      - name: Build staging
+        id: staging
+        continue-on-error: true
+        working-directory: staging
+        run: npm ci && npm run build
+        env:
+          BASE_PATH: /${{ github.event.repository.name }}/staging/
+          VITE_DEPLOY_ENV: staging
+
+      - name: Put staging under /staging/
+        run: |
+          mkdir -p live/dist/staging
+          if [ "${{ steps.staging.outcome }}" = success ]; then
+            cp -r staging/dist/. live/dist/staging/
+          else
+            echo "::warning::The staging build failed; /staging/ shows an error page until it is fixed."
+            cat > live/dist/staging/index.html <<'HTML'
+          <!doctype html><meta charset="utf-8"><meta name="robots" content="noindex">
+          <title>Staging build failed</title>
+          <body style="font-family:system-ui;background:#18181c;color:#eee;padding:40px">
+          <h1>Staging build failed</h1>
+          <p>The latest commit on the staging branch did not build. See the
+          <a style="color:#f5a524" href="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}">deploy log</a>.</p>
+          HTML
+          fi
+
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: live/dist
 
   deploy:
-    if: github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

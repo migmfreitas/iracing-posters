@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
 import App from './App.tsx'
+import StagingBanner from './StagingBanner.tsx'
 
 // The admin page is only for whoever maintains the catalogue, so it loads on demand.
 const Admin = lazy(() => import('./admin/Admin.tsx'))
@@ -13,11 +14,16 @@ export default function Root() {
     window.addEventListener('hashchange', onHash)
     return () => window.removeEventListener('hashchange', onHash)
   }, [])
-  return admin ? (
-    <Suspense fallback={null}>
-      <Admin />
-    </Suspense>
-  ) : (
-    <App />
+  return (
+    <>
+      <StagingBanner />
+      {admin ? (
+        <Suspense fallback={null}>
+          <Admin />
+        </Suspense>
+      ) : (
+        <App />
+      )}
+    </>
   )
 }
