@@ -2,7 +2,7 @@ import { forwardRef, useLayoutEffect, useRef, useState } from 'react'
 import type { FieldToggles, License, PageFormat, RaceEvent } from '../types'
 import { pageFormats } from './formats'
 import { formatLength, raceLabel, weekLabels } from '../normalize'
-import { RainIcon, TimeOfDayIcon } from './icons'
+import { TimeOfDayIcon } from './icons'
 import './poster.css'
 
 const licenseLabel: Record<License, string> = {
@@ -83,7 +83,6 @@ function SeriesCard({ event, fields, style }: { event: RaceEvent; fields: FieldT
 function WeekList({ event, fields, style }: { event: RaceEvent; fields: FieldToggles; style: React.CSSProperties }) {
   const labels = weekLabels(event.races)
   const total = labels.filter((n) => n !== null).length
-  const showChips = fields.timeOfDay || fields.weather
   return (
     <section className="weeks" style={style}>
       {event.races.map((race, i) =>
@@ -102,20 +101,11 @@ function WeekList({ event, fields, style }: { event: RaceEvent; fields: FieldTog
               <span>{race.track || '-'}</span>
               <span className="config">{race.config || '-'}</span>
             </span>
-            {showChips && (race.timeOfDay || race.weather) && (
+            {fields.timeOfDay && race.timeOfDay && (
               <span className="chips">
-                {((fields.timeOfDay && race.timeOfDay) || (fields.weather && race.weather)) && (
-                  <span className="chip chip-tod">
-                    {fields.timeOfDay && race.timeOfDay && <TimeOfDayIcon value={race.timeOfDay} />}
-                    {fields.weather && race.weather && `${race.weather.tempC}º`}
-                  </span>
-                )}
-                {fields.weather && race.weather && (
-                  <span className={`chip chip-rain${race.weather.rainPct > 0 ? ' wet' : ''}`}>
-                    <RainIcon />
-                    {race.weather.rainPct}%
-                  </span>
-                )}
+                <span className="chip chip-tod" title={race.timeOfDay}>
+                  <TimeOfDayIcon value={race.timeOfDay} />
+                </span>
               </span>
             )}
           </div>

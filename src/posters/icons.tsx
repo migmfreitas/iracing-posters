@@ -48,11 +48,3 @@ export function TimeOfDayIcon({ value }: { value: TimeOfDay }) {
     </svg>
   )
 }
-
-export function RainIcon() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 20 20" aria-label="rain chance">
-      <path {...stroke} d="M10 3c2.8 3.4 4.5 6 4.5 8.3a4.5 4.5 0 0 1-9 0C5.5 9 7.2 6.4 10 3Z" />
-    </svg>
-  )
-}

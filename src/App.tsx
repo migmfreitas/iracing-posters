@@ -38,7 +38,6 @@ const fieldLabels: Record<keyof FieldToggles, string> = {
   length: 'Race length',
   cars: 'Cars and classes',
   timeOfDay: 'Time of day',
-  weather: 'Weather (temperature and rain)',
 }
 
 function blankSeries(weeks: number): RaceEvent {

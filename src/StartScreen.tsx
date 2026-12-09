@@ -1,14 +1,36 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { seriesTemplates } from './data/templates'
 import { tracks } from './data/catalog'
 import { newId } from './normalize'
 import { Combo, Field, Slider } from './editor/controls'
-import { defaultToggles, type Project, type RaceEvent } from './types'
+import { defaultToggles, type License, type Project, type RaceEvent } from './types'
 import './StartScreen.css'
 
 type Choice = 'series' | 'league' | 'event'
 
 const trackNames = Object.keys(tracks).sort((a, b) => a.localeCompare(b))
+
+const licenseOrder: License[] = ['R', 'D', 'C', 'B', 'A', 'Pro']
+const licenseName: Record<License, string> = { R: 'Rookie', D: 'Class D', C: 'Class C', B: 'Class B', A: 'Class A', Pro: 'Pro' }
+const categories = [...new Set(seriesTemplates.map((t) => t.category ?? 'Other'))]
+const seasons = [...new Set(seriesTemplates.map((t) => t.season).filter(Boolean))]
+const fold = (s: string) =>
+  s
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+
+// Everything a search can match: name, cars, classes and tracks.
+const haystack = new Map(
+  seriesTemplates.map((t) => [
+    t.id,
+    fold(
+      [t.name, ...t.classes.flatMap((c) => [c.name, ...c.cars]), ...t.races.map((r) => `${r.track} ${r.config ?? ''}`)].join(
+        ' ',
+      ),
+    ),
+  ]),
+)
 
 const choices: { id: Choice; title: string; text: string }[] = [
   {
@@ -46,11 +68,28 @@ interface Props {
 export function StartScreen({ hasSaved, onContinue, onStart }: Props) {
   const [choice, setChoice] = useState<Choice | null>(null)
   const [picked, setPicked] = useState<string[]>([])
+  const [query, setQuery] = useState('')
+  const [category, setCategory] = useState(categories[0] ?? 'all')
+  const [license, setLicense] = useState<License | 'all'>('all')
   const [leagueName, setLeagueName] = useState('')
   const [weeks, setWeeks] = useState(8)
   const [eventName, setEventName] = useState('')
   const [eventTrack, setEventTrack] = useState('')
   const [eventDate, setEventDate] = useState('')
+
+  const groups = useMemo(() => {
+    const words = fold(query).split(/\s+/).filter(Boolean)
+    const match = seriesTemplates.filter(
+      (t) =>
+        (words.length > 0 || category === 'all' || (t.category ?? 'Other') === category) &&
+        (license === 'all' || t.license === license) &&
+        words.every((w) => haystack.get(t.id)!.includes(w)),
+    )
+    return licenseOrder
+      .map((l) => ({ license: l, items: match.filter((t) => t.license === l) }))
+      .filter((g) => g.items.length > 0)
+  }, [query, category, license])
+  const pickedTemplates = picked.map((id) => seriesTemplates.find((t) => t.id === id)!).filter(Boolean)
 
   const toggle = (id: string) => setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]))
 
@@ -75,7 +114,6 @@ export function StartScreen({ hasSaved, onContinue, onStart }: Props) {
               id: newId('race'),
               track: '',
               timeOfDay: 'day' as const,
-              weather: { tempC: 20, rainPct: 0 },
             })),
           },
         ],
@@ -100,7 +138,6 @@ export function StartScreen({ hasSaved, onContinue, onStart }: Props) {
                 config: tracks[eventTrack]?.length === 1 ? tracks[eventTrack][0] : undefined,
                 date: eventDate || undefined,
                 timeOfDay: 'day',
-                weather: { tempC: 20, rainPct: 0 },
               },
             ],
           },
@@ -135,21 +172,87 @@ export function StartScreen({ hasSaved, onContinue, onStart }: Props) {
 
       {choice === 'series' && (
         <section className="start-step">
-          <h2>Pick one or more series</h2>
-          <p className="muted">Each one becomes a column on the poster. You can change everything afterwards.</p>
-          <div className="templates">
-            {seriesTemplates.map((t) => (
-              <label key={t.id} className={`template${picked.includes(t.id) ? ' on' : ''}`}>
-                <input type="checkbox" checked={picked.includes(t.id)} onChange={() => toggle(t.id)} />
-                <span className="template-name">{t.name}</span>
-                <span className="template-meta">
-                  {[t.classes.map((c) => c.name).join(', '), `${t.races.filter((r) => !r.skip).length} races`]
-                    .filter(Boolean)
-                    .join(' · ')}
-                </span>
-              </label>
-            ))}
+          <h2>Pick one or more series{seasons.length === 1 && ` · ${seasons[0]}`}</h2>
+          <p className="muted">
+            Every series comes filled in with its tracks, cars and race times. Each one becomes a column on the
+            poster, and you can still change anything afterwards.
+          </p>
+          <div className="picker-filters">
+            <input
+              className="text"
+              type="search"
+              value={query}
+              placeholder="Search series, cars or tracks"
+              aria-label="Search series"
+              onChange={(e) => setQuery(e.target.value)}
+            />
+            <select
+              className="text"
+              aria-label="Discipline"
+              value={query ? 'all' : category}
+              onChange={(e) => {
+                setCategory(e.target.value)
+                setQuery('')
+              }}
+            >
+              {categories.map((c) => (
+                <option key={c} value={c}>
+                  {c}
+                </option>
+              ))}
+              <option value="all">All disciplines</option>
+            </select>
+            <select
+              className="text"
+              aria-label="License"
+              value={license}
+              onChange={(e) => setLicense(e.target.value as License | 'all')}
+            >
+              <option value="all">Any license</option>
+              {licenseOrder
+                .filter((l) => seriesTemplates.some((t) => t.license === l))
+                .map((l) => (
+                  <option key={l} value={l}>
+                    {licenseName[l]}
+                  </option>
+                ))}
+            </select>
           </div>
+          {pickedTemplates.length > 0 && (
+            <div className="picked" aria-label="Picked series">
+              {pickedTemplates.map((t) => (
+                <button key={t.id} type="button" className="picked-chip" onClick={() => toggle(t.id)}>
+                  {t.name} <span aria-hidden>×</span>
+                </button>
+              ))}
+            </div>
+          )}
+          {groups.length === 0 && <p className="muted">No series match that search.</p>}
+          {groups.map((g) => (
+            <div key={g.license} className="template-group">
+              <h3>{licenseName[g.license]}</h3>
+              <div className="templates">
+                {g.items.map((t) => (
+                  <label key={t.id} className={`template${picked.includes(t.id) ? ' on' : ''}`}>
+                    <input type="checkbox" checked={picked.includes(t.id)} onChange={() => toggle(t.id)} />
+                    <span className="template-name">{t.name}</span>
+                    <span className="template-meta">
+                      {[
+                        query && t.category,
+                        t.classes
+                          .map((c) => (c.name === 'Car' ? c.cars[0] : c.name === 'Cars' ? `${c.cars.length} cars` : c.name))
+                          .join(', '),
+                        t.length && (t.length.unit === 'laps' ? `${t.length.value} laps` : `${t.length.value} min`),
+                        `${t.races.filter((r) => !r.skip).length} races`,
+                      ]
+                        .filter(Boolean)
+                        .join(' · ')}
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </div>
+          ))}
           <div className="start-actions">
             <button className="primary" disabled={picked.length === 0} onClick={() => startSeries(false)}>
               {picked.length > 1 ? `Continue with ${picked.length} series` : 'Continue'}

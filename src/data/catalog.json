@@ -5,7 +5,10 @@
       "BMW M Hybrid V8",
       "Cadillac V-Series.R GTP",
       "Ferrari 499P",
-      "Porsche 963 GTP"
+      "Porsche 963 GTP",
+      "Nissan GTP ZX-T",
+      "BMW M Hybrid V8 (Evo)",
+      "Aston Martin Valkyrie AMR-LMH"
     ],
     "LMP2": [
       "Dallara P217"
@@ -24,7 +27,8 @@
       "Lamborghini Huracán GT3 EVO",
       "McLaren 720S GT3 EVO",
       "Mercedes-AMG GT3 2020",
-      "Porsche 911 GT3 R (992)"
+      "Porsche 911 GT3 R (992)",
+      "Lamborghini Temerario GT3"
     ],
     "GT4": [
       "Aston Martin Vantage GT4",
@@ -41,11 +45,14 @@
       "Audi RS 3 LMS TCR",
       "Honda Civic Type R TCR",
       "Hyundai Elantra N TCR",
-      "Hyundai Veloster N TCR"
+      "Hyundai Veloster N TCR",
+      "Audi RS3 LMS Gen2 TCR"
     ],
     "Production": [
       "Global Mazda MX-5 Cup",
-      "Toyota GR86"
+      "Toyota GR86",
+      "BMW M2 Racing (G87)",
+      "Renault Clio"
     ],
     "Formula 3": [
       "Dallara F3"
@@ -65,51 +72,131 @@
     ],
     "F1": [
       "Mercedes-AMG W13 E Performance"
+    ],
+    "GTO": [
+      "Audi 90 GTO"
+    ],
+    "GTE": [
+      "Ford GTE",
+      "Ferrari 488 GTE",
+      "Porsche 911 RSR",
+      "BMW M8 GTE",
+      "Chevrolet Corvette C8.R GTE"
     ]
   },
   "tracks": {
+    "[Legacy] Kentucky Speedway - 2011": [
+      "Legends"
+    ],
+    "[Legacy] Michigan International Speedway - 2009": [],
+    "[Legacy] Phoenix Raceway - 2008": [
+      "Oval",
+      "Road Course",
+      "Rallycross",
+      "Dirt Road"
+    ],
+    "[Legacy] Pocono Raceway - 2009": [
+      "Oval"
+    ],
+    "[Legacy] Silverstone Circuit - 2008": [
+      "Grand Prix"
+    ],
+    "[Legacy] Texas Motor Speedway - 2009": [
+      "Oval"
+    ],
+    "Adelaide Street Circuit": [],
+    "Algarve International Circuit": [
+      "Grand Prix",
+      "Moto"
+    ],
+    "Auto Club Speedway": [
+      "Oval",
+      "Competition"
+    ],
     "Autódromo Hermanos Rodríguez": [
       "Grand Prix",
       "Oval",
+      "Short",
+      "Grand Prix Historic",
+      "National Historic"
+    ],
+    "Autodromo Internazionale del Mugello": [
+      "Grand Prix",
       "Short"
+    ],
+    "Autodromo Internazionale Enzo e Dino Ferrari": [
+      "Grand Prix"
     ],
     "Autódromo José Carlos Pace": [
       "Grand Prix",
       "Moderna",
       "Historic"
     ],
-    "Autodromo Internazionale Enzo e Dino Ferrari": [
-      "Grand Prix"
-    ],
-    "Autodromo Internazionale del Mugello": [
-      "Grand Prix"
-    ],
     "Autodromo Nazionale Monza": [
       "Grand Prix",
       "Combined",
-      "Junior"
+      "Junior",
+      "Combined without chicanes",
+      "Oval - Left turning"
     ],
+    "Barber Motorsports Park": [],
+    "Bark River International Raceway": [],
     "Brands Hatch Circuit": [
       "Grand Prix",
-      "Indy"
+      "Indy",
+      "Rallycross"
+    ],
+    "Bristol Motor Speedway": [
+      "Dirt",
+      "Single Pit Roads",
+      "Dual Pit Roads"
+    ],
+    "Cadwell Park Circuit": [
+      "Full"
     ],
     "Canadian Tire Motorsport Park": [
       "Full Course"
     ],
+    "Canadian Tire Motorsports Park": [],
+    "Cedar Lake Speedway": [],
     "Charlotte Motor Speedway": [
       "Roval 2025",
-      "Oval"
+      "Oval",
+      "Legends Oval",
+      "Roval 2019",
+      "Infield Road Course",
+      "Roval No Chicanes",
+      "Rallyx",
+      "Dirt Road"
+    ],
+    "Chicago Street Course": [
+      "2023 Cup"
+    ],
+    "Chicagoland Speedway": [],
+    "Chili Bowl": [],
+    "Circuit de Barcelona Catalunya": [
+      "National",
+      "Historic",
+      "Grand Prix",
+      "Rallycross"
     ],
     "Circuit de Barcelona-Catalunya": [
       "Grand Prix",
       "National"
     ],
+    "Circuit de Lédenon": [],
+    "Circuit de Nevers Magny-Cours": [
+      "Grand Prix"
+    ],
     "Circuit de Spa-Francorchamps": [
       "Grand Prix Pits",
-      "Endurance"
+      "Endurance",
+      "Grand Prix Pits - 2010",
+      "Bike"
     ],
     "Circuit des 24 Heures du Mans": [
-      "24 Heures du Mans"
+      "24 Heures du Mans",
+      "Bugatti Circuit"
     ],
     "Circuit Gilles Villeneuve": [
       "Grand Prix"
@@ -117,55 +204,209 @@
     "Circuit of the Americas": [
       "Grand Prix",
       "National",
-      "East"
+      "East",
+      "NASCAR West"
+    ],
+    "Circuit Park Zandvoort": [
+      "Grand Prix - 2009"
+    ],
+    "Circuit Paul Ricard": [
+      "Grand Prix - Short",
+      "East",
+      "Grand Prix"
     ],
     "Circuit Zandvoort": [
       "Grand Prix",
       "Club"
     ],
+    "Circuit Zolder": [
+      "Grand Prix",
+      "Alternate"
+    ],
+    "Circuito de Jerez - Ángel Nieto": [
+      "Grand Prix"
+    ],
+    "Circuito de Navarra": [
+      "Speed Circuit",
+      "Speed Circuit - Medium"
+    ],
+    "Concord Speedway": [],
+    "Crandon International Raceway": [
+      "Full",
+      "Short"
+    ],
+    "Darlington Raceway": [],
     "Daytona International Speedway": [
       "Road Course",
-      "Oval"
+      "Oval",
+      "Oval - 2008"
+    ],
+    "Daytona Rallycross and Dirt Road": [
+      "Rallycross Long",
+      "Rallycross Short",
+      "Dirt Road Short",
+      "Dirt Road Long"
+    ],
+    "Detroit Grand Prix at Belle Isle": [
+      "Belle Isle"
     ],
     "Donington Park Racing Circuit": [
       "Grand Prix",
       "National"
     ],
-    "Fuji International Speedway": [
-      "Grand Prix"
+    "Dover Motor Speedway": [],
+    "EchoPark Speedway (Atlanta)": [
+      "Oval - 2008",
+      "Oval",
+      "Road - 2008",
+      "Rallycross Short",
+      "Rallycross Long"
     ],
+    "Eldora Speedway": [],
+    "Fairbury Speedway": [],
+    "Federated Auto Parts Raceway at I-55": [],
+    "Firebird Motorsports Park": [],
+    "Five Flags Speedway": [],
+    "Fuji International Speedway": [
+      "Grand Prix",
+      "No Chicane"
+    ],
+    "Hickory Motor Speedway": [],
     "Hockenheimring Baden-Württemberg": [
       "Grand Prix",
       "National",
-      "Short"
+      "Short",
+      "Short A",
+      "National B"
+    ],
+    "Homestead Miami Speedway": [
+      "Oval",
+      "Open Wheel Oval",
+      "Road Course B"
     ],
     "Hungaroring": [
       "Grand Prix"
     ],
+    "Huset's Speedway": [],
     "Indianapolis Motor Speedway": [
       "Road Course",
+      "Oval",
+      "Open Wheel Oval - 2009",
+      "Open Wheel Oval",
+      "Bike - 2009",
+      "Road Course - 2009"
+    ],
+    "Iowa Speedway": [
+      "Oval - 2011",
+      "Legends - 2011",
+      "Oval",
+      "Rallycross - 2017"
+    ],
+    "iRacing Superspeedway": [],
+    "Irwindale Speedway": [
+      "Outer"
+    ],
+    "Kansas Speedway": [
       "Oval"
     ],
+    "Kentucky Speedway": [
+      "Oval"
+    ],
+    "Kevin Harvick's Kern Raceway": [
+      "Asphalt Track",
+      "Dirt Track"
+    ],
+    "Knockhill Racing Circuit": [
+      "International",
+      "Rallycross"
+    ],
+    "Knoxville Raceway": [],
+    "Kokomo Speedway": [
+      "Tires in",
+      "Tires out"
+    ],
+    "Langley Speedway": [],
+    "Lanier National Speedway": [
+      "Asphalt",
+      "Dirt"
+    ],
+    "Lånkebanen (Hell RX)": [
+      "Club",
+      "Hell Rallycross"
+    ],
+    "Las Vegas Motor Speedway": [
+      "Oval"
+    ],
+    "Lernerville Speedway": [],
+    "Limaland Motorsports Park": [],
     "Lime Rock Park": [
       "Full Course",
-      "Classic"
+      "Classic",
+      "Grand Prix"
     ],
+    "Lincoln Speedway": [],
     "Long Beach Street Circuit": [
       "Street Circuit"
     ],
+    "Lucas Oil Indianapolis Raceway Park": [
+      "Oval",
+      "Rallycross"
+    ],
+    "Lucas Oil Speedway": [
+      "Dirt Oval",
+      "Dirt Road"
+    ],
+    "Martinsville Speedway": [],
+    "Miami International Autodrome": [
+      "Grand Prix"
+    ],
+    "Michigan International Speedway": [],
     "Mid-Ohio Sports Car Course": [
       "Full Course",
       "Chicane"
     ],
+    "Millbridge Speedway": [],
     "Misano World Circuit Marco Simoncelli": [
+      "Grand Prix"
+    ],
+    "Mobility Resort Motegi": [
+      "Oval",
+      "East",
+      "Grand Prix"
+    ],
+    "MotorLand Aragón": [
+      "Grand Prix",
+      "National",
+      "Outer"
+    ],
+    "Motorsport Arena Oschersleben": [
       "Grand Prix"
     ],
     "Mount Panorama Circuit": [
       "Full Course"
     ],
+    "Myrtle Beach Speedway": [],
+    "Nashville Fairgrounds Speedway": [
+      "Oval"
+    ],
+    "Nashville Superspeedway": [],
+    "New Hampshire Motor Speedway": [
+      "Oval",
+      "Road Course with South Oval"
+    ],
+    "New Smyrna Speedway": [],
+    "North Wilkesboro Speedway": [
+      "Oval - 1987",
+      "Oval"
+    ],
+    "Nürburgring Combined": [
+      "Gesamtstrecke 24h",
+      "Gesamtstrecke Long"
+    ],
     "Nürburgring Grand-Prix-Strecke": [
       "Grand Prix",
-      "Sprintstrecke"
+      "Sprintstrecke",
+      "BES/WEC"
     ],
     "Nürburgring Nordschleife": [
       "Industriefahrten",
@@ -176,50 +417,156 @@
       "Full Course",
       "Short"
     ],
+    "Oran Park Raceway": [
+      "Grand Prix",
+      "Moto"
+    ],
+    "Oswego Speedway": [
+      "Dirt",
+      "Mini Oval",
+      "Oval"
+    ],
     "Oulton Park Circuit": [
       "International",
       "Fosters",
-      "Island"
+      "Island",
+      "Island Historic",
+      "Intl w/no Chicanes",
+      "Intl w/out Brittens"
     ],
+    "Oxford Plains Speedway": [],
+    "Phillip Island Circuit": [],
+    "Phoenix Raceway": [
+      "Oval w/open dogleg",
+      "Oval"
+    ],
+    "Pocono Raceway": [],
+    "Port Royal Speedway": [],
+    "Portland International Raceway": [
+      "Full Circuit"
+    ],
+    "Qualcomm Circuit (Naval Base Coronado)": [],
     "Red Bull Ring": [
       "Grand Prix",
       "South"
     ],
+    "Richmond Raceway": [],
     "Road America": [
       "Full Course",
-      "Bend"
+      "Bend",
+      "Short East",
+      "Short West"
     ],
     "Road Atlanta": [
       "Full Course",
       "Short"
     ],
+    "Rockingham Speedway": [
+      "Oval - 2012",
+      "Oval"
+    ],
+    "Rudskogen Motorsenter": [],
+    "Sachsenring": [],
+    "Sandown International Motor Raceway": [],
     "Sebring International Raceway": [
       "International",
-      "Modified"
+      "Modified",
+      "Club"
+    ],
+    "Shell V-Power Motorsport Park at The Bend": [
+      "International Circuit",
+      "GT Circuit"
     ],
     "Silverstone Circuit": [
       "Grand Prix",
       "International",
       "National"
     ],
+    "Slinger Speedway": [
+      "Oval"
+    ],
+    "Snetterton Circuit": [
+      "200",
+      "300"
+    ],
+    "Sonoma Raceway": [
+      "Cup Short",
+      "Cup Long",
+      "Rallycross"
+    ],
+    "South Boston Speedway": [],
+    "Southern National Motorsports Park": [],
+    "St. Petersburg Grand Prix": [
+      "Grand Prix"
+    ],
+    "Stafford Motor Speedway": [
+      "Full Course"
+    ],
+    "Summit Point Raceway": [
+      "Summit Point Raceway",
+      "Jefferson Circuit",
+      "Short"
+    ],
     "Suzuka International Racing Course": [
       "Grand Prix",
       "East",
       "West"
     ],
+    "Talladega Superspeedway": [],
+    "Texas Motor Speedway": [
+      "Oval"
+    ],
+    "The Bullring": [],
+    "The Dirt Track at Charlotte": [],
+    "The Milwaukee Mile": [
+      "Road",
+      "Oval"
+    ],
+    "Thompson Speedway Motorsports Park": [
+      "Oval"
+    ],
+    "Thruxton Circuit": [],
+    "Tsukuba Circuit": [
+      "2000 Full",
+      "1000 Full",
+      "1000 Outer"
+    ],
+    "USA International Speedway": [
+      "Asphalt",
+      "Dirt"
+    ],
     "Virginia International Raceway": [
       "Full Course",
       "Grand Course",
       "North",
-      "Patriot"
+      "Patriot",
+      "North Course",
+      "Patriot Course"
     ],
+    "Volusia Speedway Park": [],
     "Watkins Glen International": [
       "Boot",
       "Classic",
-      "Cup"
+      "Cup",
+      "Classic Boot"
     ],
     "WeatherTech Raceway at Laguna Seca": [
-      "Full Course"
+      "Full Course",
+      "2026"
+    ],
+    "Weedsport Speedway": [],
+    "Wild West Motorsports Park": [],
+    "Williams Grove Speedway": [],
+    "Winchester Speedway": [
+      "Oval"
+    ],
+    "Winton Motor Raceway": [
+      "National Circuit",
+      "Club Circuit",
+      "Rallycross"
+    ],
+    "World Wide Technology Raceway (Gateway)": [
+      "Oval"
     ]
   },
   "raceTimePresets": [
