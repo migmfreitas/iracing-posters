@@ -12,19 +12,12 @@ export interface RaceLength {
   unit: 'minutes' | 'laps'
 }
 
-// Forecast for the race; can change from session to session.
-export interface Weather {
-  tempC: number
-  rainPct: number
-}
-
 export interface Race {
   id: string
   date?: string // ISO date, optional
   track: string
   config?: string
-  timeOfDay?: TimeOfDay // fixed start time of day
-  weather?: Weather
+  timeOfDay?: TimeOfDay // in-game start time of day (weather itself is randomized)
   skip?: boolean // series has no race this week
 }
 
@@ -32,6 +25,8 @@ export interface RaceEvent {
   id: string
   kind: EventKind
   name: string
+  category?: string // iRacing discipline, e.g. "Sports car" (templates only)
+  season?: string // e.g. "2027 S1" (templates only)
   license?: License
   setup?: string // e.g. "Fixed", "Open", "Fixed/Open"
   raceTimes?: string // e.g. "Every 2 hours"; may span several lines
@@ -47,7 +42,6 @@ export interface FieldToggles {
   length: boolean
   cars: boolean
   timeOfDay: boolean
-  weather: boolean
 }
 
 export const defaultToggles: FieldToggles = {
@@ -57,7 +51,6 @@ export const defaultToggles: FieldToggles = {
   length: true,
   cars: true,
   timeOfDay: true,
-  weather: true,
 }
 
 export type PageFormat = 'fit' | 'wide' | 'a4-portrait' | 'a4-landscape' | 'square' | 'story'
